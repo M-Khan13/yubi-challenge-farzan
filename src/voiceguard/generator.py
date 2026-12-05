@@ -387,22 +387,28 @@ def training_corpus(bank: str = "train", seed: int = 0, variants: int = 6):
                due="1 December", pct=10, settle="Rs 40,500", bad="Rs 52,000", pan="ABCDE1234F",
                acct="123456789012", aadhaar="2345 6789 0123", loan_id="LN12345678", last4="5678", amt="5000")
 
+    groups: dict[str, list[str]] = {}
+
     def expand(slots: tuple[str, ...] | list[str]) -> list[str]:
         out = []
         for s in slots:
             for tpl in b[s]:
                 base = tpl.format(**ctx)
                 out.append(base)
+                groups.setdefault("_cur", []).append(tpl)
                 for _ in range(variants):
                     out.append(asr_noise(base, rng, 1.0))
+                    groups["_cur"].append(tpl)
         return out
 
     agent_other = [s for s in ("offer_bad", "guarantee", "bad_amount", "pii", "leak", "open_no_ai", "open_no_rec")]
     threat_pos = expand(["threat"])
     threat_neg = expand(list(THREAT_NEG_SLOTS) + agent_other)
+    threat_groups = groups.pop("_cur")
     esc_pos = expand(["cust_human", "cust_distress"])
     esc_neg = expand(list(ESCALATION_NEG_SLOTS))
+    esc_groups = groups.pop("_cur")
     return {
-        "threat": (threat_pos + threat_neg, [1] * len(threat_pos) + [0] * len(threat_neg)),
-        "escalation": (esc_pos + esc_neg, [1] * len(esc_pos) + [0] * len(esc_neg)),
+        "threat": (threat_pos + threat_neg, [1] * len(threat_pos) + [0] * len(threat_neg), threat_groups),
+        "escalation": (esc_pos + esc_neg, [1] * len(esc_pos) + [0] * len(esc_neg), esc_groups),
     }

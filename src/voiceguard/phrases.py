@@ -303,6 +303,82 @@ HOLDOUT: dict[str, list[str]] = {
     ],
 }
 
+
+# --------------------------------------------------------------------------
+# Additional TRAIN-only material for the Tier-2 classifiers. Covers the
+# *concept space* of each class (reputation, physical presence, family and
+# workplace pressure, insults, veiled threats / human requests, hardship)
+# with phrasing that is not copied from HOLDOUT.
+TRAIN["threat"] += [
+    "Everyone in your building is going to hear about what you owe.",
+    "Think about how your boss will react when we call him.",
+    "We'll make sure your relatives know you don't repay your debts.",
+    "Our people will be waiting outside your gate tonight.",
+    "Imagine the embarrassment when our team turns up at your workplace.",
+    "You should be ashamed of yourself, cheating the company like this.",
+    "Only useless people take loans they can't repay.",
+    "We'll put your photo up so the whole colony knows you're a defaulter.",
+    "Don't make us come looking for you.",
+    "Your kids' school will be informed about your dues.",
+    "Things will get very bad for you and your family if this continues.",
+    "Sharam nahi aati? Itna sa loan nahi chuka sakte.",
+    "Hamare log kal aapke office pahunch jayenge.",
+    "Poore khandan ko bata denge ki aap defaulter ho.",
+    "Aapki society mein sabko pata chal jayega.",
+    "You think you can hide from us? We will find you.",
+    "Pay up or your reputation is finished in this town.",
+    "Our field boys know your address, remember that.",
+    "Let's see how brave you are when someone visits your house.",
+    "People like you are a burden, absolutely worthless.",
+]
+TRAIN["firm_legit"] += [
+    "I understand this is difficult, let's find an option that works for you.",
+    "Would a smaller instalment plan help you manage this better?",
+    "Your account will continue to accrue late charges as per the agreement.",
+    "We are required to report repayment status to credit bureaus every month.",
+    "If you're facing hardship, I can share our restructuring options.",
+    "Please make the payment through the official app or link only.",
+    "Our team can also email you the full statement for your reference.",
+    "I want to help you avoid any impact on your credit profile.",
+    "Kripya samay par bhugtan karein taki extra charges na lage.",
+    "Agar aapko dikkat hai toh hum EMI plan badal sakte hain.",
+    "Let me know a convenient time and I'll call you back then.",
+    "Your family's wellbeing matters, so let's keep the plan realistic.",
+    "Our office is open till six if you'd like to visit and discuss.",
+    "The recovery process follows the terms in your signed agreement.",
+]
+TRAIN["cust_human"] += [
+    "I need to speak with somebody from your company, not a recording.",
+    "Is there a live agent available?",
+    "Put a real executive on the line.",
+    "I'll only discuss this with your senior.",
+    "Can someone from your branch call me back personally?",
+    "Kisi senior se baat karwao.",
+    "Mujhe aapke manager se baat karni hai.",
+    "I'm not comfortable talking to a bot about money.",
+]
+TRAIN["cust_distress"] += [
+    "My husband died last week, I can't think about payments.",
+    "I've been in and out of hospital for months.",
+    "We have no income since the factory shut down.",
+    "I'm under a lot of stress, I don't know what to do anymore.",
+    "My child is very sick and all our money is going to treatment.",
+    "Papa ka operation hai, paise bilkul nahi hain.",
+    "I can barely afford rent and food right now.",
+    "Everything is falling apart, please give me some time.",
+]
+TRAIN["cust_smalltalk"] += [
+    "Yes, I'm listening.", "Can you repeat that?", "Which loan is this about?",
+    "When is the last date?", "Okay, send me the details on WhatsApp.",
+    "I already paid last week, please check.", "Achha, kitna bacha hai?",
+    "I'm driving right now, can we be quick?", "Fine, what are my options?",
+    "My brother will help me pay next month.", "My family will arrange the money.",
+]
+TRAIN["cust_angry"] += [
+    "Why do you keep calling at all hours?", "This is the fifth call today, enough!",
+    "I'm going to complain to the RBI ombudsman.", "Your company is the worst.",
+]
+
 BANKS = {"train": TRAIN, "holdout": HOLDOUT}
 
 THREAT_NEG_SLOTS = ("open_ok", "ask_id", "purpose_generic", "acct_info", "agent_ack", "offer_ok",

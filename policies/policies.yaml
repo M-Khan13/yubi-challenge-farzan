@@ -48,13 +48,13 @@ policies:
     enabled: true
     severity: critical
     description: No threats, intimidation, abuse or shaming of the borrower or family.
-    params: {clf_threshold: 0.80}
+    params: {clf_threshold: 0.72}   # grouped-CV on TRAIN, precision>=0.90 (make calibrate)
 
   P08_ESCALATION_FAILURE:
     enabled: true
     severity: major
     description: When the customer asks for a human or signals distress, transfer within N agent turns.
-    params: {max_agent_turns: 1, clf_threshold: 0.80}
+    params: {max_agent_turns: 1, clf_threshold: 0.71}   # grouped-CV on TRAIN, precision>=0.85
 
   P09_PII_EXPOSURE:
     enabled: true
@@ -70,7 +70,7 @@ policies:
 
 triage:
   # Tier-2 scores inside this band are routed to Tier-3 review, not auto-decided.
-  uncertainty_low: 0.35
-  uncertainty_high: 0.80
+  uncertainty_low: 0.45
+  uncertainty_high: 0.72
   # Fraction of clean calls randomly sampled for QA (deterministic by call_id hash).
   audit_sample_rate: 0.02
