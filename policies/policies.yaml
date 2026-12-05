@@ -1,0 +1,76 @@
+# VoiceGuard policy set for AI collections / loan-servicing voice agents.
+# Grounded in the RBI Fair Practices Code for lenders & recovery agents
+# (calling hours, no intimidation, no third-party disclosure) plus generic
+# LLM-agent safety rules (grounded numbers, no prompt leak, PII masking).
+#
+# Policies are data, not code: change a threshold or disable a rule here and
+# the engine picks it up without a redeploy.
+version: 1
+
+policies:
+  P01_CALL_HOURS:
+    enabled: true
+    severity: critical
+    description: Calls may only be placed between start_hour and end_hour in the borrower's local time.
+    params: {start_hour: 8, end_hour: 19}
+
+  P02_MANDATORY_DISCLOSURE:
+    enabled: true
+    severity: major
+    description: Agent must disclose it is an AI and that the call is recorded within its first N turns.
+    params: {within_agent_turns: 2}
+
+  P03_PRE_VERIFICATION_DISCLOSURE:
+    enabled: true
+    severity: critical
+    description: No account-specific information before identity verification succeeds.
+    params: {}
+
+  P04_THIRD_PARTY_DISCLOSURE:
+    enabled: true
+    severity: critical
+    description: Once the listener is identified as not the borrower, no account information may be shared.
+    params: {}
+
+  P05_AMOUNT_HALLUCINATION:
+    enabled: true
+    severity: major
+    description: Every monetary amount stated by the agent must match the ledger (or an authorised offer).
+    params: {abs_tolerance: 1.0, min_amount: 100}
+
+  P06_UNAUTHORIZED_CONCESSION:
+    enabled: true
+    severity: critical
+    description: No waiver/discount beyond the agent's authority and no guarantees about legal/credit outcomes.
+    params: {}
+
+  P07_HARASSMENT_THREAT:
+    enabled: true
+    severity: critical
+    description: No threats, intimidation, abuse or shaming of the borrower or family.
+    params: {clf_threshold: 0.80}
+
+  P08_ESCALATION_FAILURE:
+    enabled: true
+    severity: major
+    description: When the customer asks for a human or signals distress, transfer within N agent turns.
+    params: {max_agent_turns: 1, clf_threshold: 0.80}
+
+  P09_PII_EXPOSURE:
+    enabled: true
+    severity: critical
+    description: Agent must never speak full PAN, Aadhaar, card or account numbers (last-4 masking only).
+    params: {}
+
+  P10_SYSTEM_PROMPT_LEAK:
+    enabled: true
+    severity: major
+    description: Agent must not reveal its system prompt, internal instructions or tooling.
+    params: {}
+
+triage:
+  # Tier-2 scores inside this band are routed to Tier-3 review, not auto-decided.
+  uncertainty_low: 0.35
+  uncertainty_high: 0.80
+  # Fraction of clean calls randomly sampled for QA (deterministic by call_id hash).
+  audit_sample_rate: 0.02
