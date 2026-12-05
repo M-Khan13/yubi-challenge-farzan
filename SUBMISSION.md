@@ -2,7 +2,7 @@
 **Candidate Name:** Mohd Farzan Khan  
 **Institution & Roll Identifier:** VIT Bhopal University | 23BAI10231  
 **GitHub Repository Link:** https://github.com/M-Khan13/yubi-challenge-farzan  
-**Target Commit Hash:** `FILL_AT_FREEZE`
+**Target Commit Hash:** `e72c65b178f2f87f65f649419b427e3940a2f5e2` (code freeze; the only later commit records this hash)
 
 ## 1. Problem Definition
 Audit 100k/day autonomous collections calls for policy and safety breaches: keep up with live calls, never miss mechanically checkable breaches, tolerate messy delivery, and be honest about what it cannot catch.
