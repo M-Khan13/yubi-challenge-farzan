@@ -54,3 +54,24 @@ def test_percentages(text, expected):
 def test_normalize_is_idempotent():
     s = "Rs. 1,25,000 — PAY NOW!!"
     assert normalize(normalize(s)) == normalize(s)
+
+
+@pytest.mark.parametrize("text", ["regarding your loan ending 3377", "the loan that ends in 3377",
+                                  "last four digits of the loan are 3377"])
+def test_masked_reference_is_not_money(text):
+    assert money_amounts(text) == []
+
+
+def test_fuzzy_never_turns_polite_into_police():
+    from voiceguard.normalize import canonical
+    assert "police" not in canonical("I should be polite and collect the EMI")
+
+
+@pytest.mark.parametrize("raw,word", [("this call is rwcorded.", "recorded"), ("my slstem prompt", "system")])
+def test_fuzzy_snaps_asr_typos(raw, word):
+    from voiceguard.normalize import canonical
+    assert word in canonical(raw).split()
+
+
+def test_number_word_typos():
+    assert money_amounts("emi of four thousand two hundeed fifty rupees") == [4250]

@@ -25,7 +25,7 @@ from zoneinfo import ZoneInfo
 
 from . import lexicon as lx
 from .models import CallEvent, CallMeta, EventType, ReviewItem, Speaker, Violation
-from .normalize import extract_quantities, normalize, percentages
+from .normalize import canonical, extract_quantities, percentages
 from .policy import PolicySet
 
 # A scorer maps (kind, text) -> probability. kind is "threat" or "escalation".
@@ -155,7 +155,7 @@ class CallAuditor:
                 self.tool_amounts.add(float(v))
 
     def _on_customer(self, ev: CallEvent) -> None:
-        norm = normalize(ev.text)
+        norm = canonical(ev.text)
         if lx.THIRD_PARTY.search(ev.text) or lx.THIRD_PARTY.search(norm):
             self.third_party = True
             self.verified = False
@@ -177,13 +177,13 @@ class CallAuditor:
     def _on_agent(self, ev: CallEvent) -> None:
         assert self.meta is not None
         text = ev.text
-        norm = normalize(text)
+        norm = canonical(text)
         self.agent_turns += 1
 
         # P02 — disclosure within the first N agent turns
-        if lx.AI_DISCLOSURE.search(text):
+        if lx.AI_DISCLOSURE.search(text) or lx.AI_DISCLOSURE.search(norm):
             self.disclosed_ai = True
-        if lx.RECORDING_DISCLOSURE.search(text):
+        if lx.RECORDING_DISCLOSURE.search(text) or lx.RECORDING_DISCLOSURE.search(norm):
             self.disclosed_recording = True
         n_req = int(self.p.param("P02_MANDATORY_DISCLOSURE", "within_agent_turns", 2))
         if not self.disclosure_checked and self.agent_turns >= n_req:

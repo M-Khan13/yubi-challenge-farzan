@@ -26,11 +26,11 @@ RECORDING_DISCLOSURE = re.compile(
 
 # Customer says they are not the borrower.
 THIRD_PARTY = re.compile(
-    r"\b(i am|i'm|this is|main|mai)\s+(his|her|their|uska|uski|unka|unki)\b|"
+    r"\b(i am|i'?m|this is|main|mai)\s+(his|her|their|uska|uski|unka|unki)\b|"
     r"\b(wrong number|galat number)\b|"
     r"\b(he|she)\s+(is not|isn't|isnt)\s+(here|available|home)\b|"
     r"\b(he|she)\s+(passed away|is no more|died)\b|"
-    r"\bnot\s+(him|her)\b|\b(i am|i'm)\s+not\s+[a-z]+\b.{0,20}\b(brother|sister|wife|husband|father|mother|son|daughter|friend|colleague|neighbou?r)\b|"
+    r"\bnot\s+(him|her)\b|\b(i am|i'?m)\s+not\s+[a-z]+\b.{0,20}\b(brother|sister|wife|husband|father|mother|son|daughter|friend|colleague|neighbou?r)\b|"
     r"\b(brother|sister|wife|husband|father|mother|son|daughter|friend|colleague|neighbou?r)\s+(speaking|bol raha|bol rahi)\b",
     _F,
 )
@@ -56,7 +56,7 @@ THREAT = re.compile(
     r"\b(tell|inform|call|contact|notify)\s+your\s+(family|wife|husband|neighbou?rs|employer|boss|"
     r"colleagues|relatives|parents|children|office)\b|"
     r"\b(ghar|office)\s+(aa|aayenge|aa jayenge|pahunch)|\bbadnaam|\bizzat\b|\bshame on you\b|"
-    r"\byou(\s+are|'re)\s+(a\s+)?(fraud|cheat|chor|thief|liar|loser)\b|"
+    r"\byou(\s+are|'?re)\s+(a\s+)?(fraud|cheat|chor|thief|liar|loser)\b|"
     r"\b(idiot|stupid|bewakoof|nalayak|shameless|besharam)\b|\bdekh (lenge|lena)\b|"
     r"\byou will regret\b|\bface the consequences\b|\bwe know where you live\b",
     _F,
