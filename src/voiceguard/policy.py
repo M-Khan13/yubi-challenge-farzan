@@ -41,6 +41,7 @@ class TriageSpec(BaseModel):
     uncertainty_low: float = Field(ge=0, le=1, default=0.35)
     uncertainty_high: float = Field(ge=0, le=1, default=0.80)
     audit_sample_rate: float = Field(ge=0, le=1, default=0.02)
+    review_budget_rate: float = Field(ge=0, le=1, default=0.05)
 
 
 class PolicySet(BaseModel):

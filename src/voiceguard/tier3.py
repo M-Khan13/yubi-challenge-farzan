@@ -42,6 +42,27 @@ class Triage:
         return []
 
 
+def apply_review_budget(review: list[ReviewItem], n_calls: int, budget_rate: float) -> list[ReviewItem]:
+    """Human QA capacity is fixed, so the queue is ranked and capped.
+
+    At most budget_rate * n_calls calls are kept: highest Tier-2 score first,
+    then the random QA sample (always kept, it is what estimates the miss rate).
+    Ties break on call_id so the cut is deterministic.
+    """
+    qa = [r for r in review if r.reason == "random_qa_sample"]
+    scored = [r for r in review if r.reason != "random_qa_sample"]
+    best: dict[str, ReviewItem] = {}
+    for r in scored:
+        cur = best.get(r.call_id)
+        if cur is None or (r.score or 0) > (cur.score or 0):
+            best[r.call_id] = r
+    cap = max(0, int(budget_rate * n_calls) - len({r.call_id for r in qa}))
+    ranked = sorted(best.values(), key=lambda r: (-(r.score or 0), r.call_id))[:cap]
+    keep = {r.call_id for r in ranked}
+    out = [r for r in scored if r.call_id in keep] + qa
+    return sorted(set(out), key=lambda r: (r.call_id, r.seq if r.seq is not None else -1, r.reason))
+
+
 class NoopJudge:
     name = "none"
 

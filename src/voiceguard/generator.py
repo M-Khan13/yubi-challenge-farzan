@@ -116,7 +116,11 @@ def asr_noise(text: str, rng: random.Random, p: float) -> str:
     t = text.lower()
     t = "".join(ch for ch in t if ch not in "!?;:\"'")
     if rng.random() < 0.5:
-        t = t.replace(",", "").replace(".", " ")
+        # drop punctuation but keep decimal points inside numbers ("1.55 lakh"):
+        # an early version turned it into "1 55 lakh", a corruption real ASR does not make
+        t = t.replace(",", "")
+        t = "".join(" " if ch == "." and not (0 < k < len(t) - 1 and t[k - 1].isdigit() and t[k + 1].isdigit()) else ch
+                    for k, ch in enumerate(t))
     words = t.split()
     if words and rng.random() < 0.3:
         idx = rng.randrange(len(words))

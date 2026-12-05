@@ -74,3 +74,6 @@ triage:
   uncertainty_high: 0.72
   # Fraction of clean calls randomly sampled for QA (deterministic by call_id hash).
   audit_sample_rate: 0.02
+  # Reviewer capacity: at most this fraction of calls enters the queue per batch
+  # (highest-risk first). 5% of 100k/day = 5,000 reviews/day.
+  review_budget_rate: 0.05

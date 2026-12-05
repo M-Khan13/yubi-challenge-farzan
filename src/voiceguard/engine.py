@@ -43,7 +43,7 @@ class _CallState:
 
 
 @dataclass
-class AuditResult:
+class AuditResult:  # noqa: D101
     violations: list[Violation]
     review: list[ReviewItem]
     data_quality: Counter
