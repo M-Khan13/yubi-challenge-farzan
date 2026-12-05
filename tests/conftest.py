@@ -63,3 +63,10 @@ class CallBuilder:
 @pytest.fixture(scope="session")
 def policies():
     return load_policies()
+
+
+# Deterministic, read-only-filesystem-friendly Hypothesis runs (no example database on disk).
+from hypothesis import settings as _hsettings  # noqa: E402
+
+_hsettings.register_profile("voiceguard", database=None, derandomize=True)
+_hsettings.load_profile("voiceguard")
